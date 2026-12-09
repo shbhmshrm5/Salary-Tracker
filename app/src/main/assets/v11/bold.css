@@ -1,0 +1,47 @@
+/* Bold blocks: cream page, white blocks with a 2px ink outline and a hard offset shadow, yellow highlights. */
+html[data-theme=bold]{--bg:#F6F4EF;--surface:#FFFFFF;--panel:#ECEAE4;--ink:#14161A;--muted:#4B4F58;--border:#E3E0D8;--accent:#14161A;--accent-text:#FFFFFF;--tint:#F4D35E;--positive:#1D6B43;--income-color:#1D6B43;--spend-color:#B42318;--save-color:#2457D6;--bold-line:2px solid #14161A;--bold-shadow:3px 3px 0 #14161A;color-scheme:light}
+html[data-theme=bold] body.settings-scope{--bg:#F6F4EF;--surface:#FFFFFF;--panel:#ECEAE4;--ink:#14161A;--muted:#4B4F58;--border:#E3E0D8}
+[data-swatch=bold] .v8-theme-swatch{background:linear-gradient(90deg,#F6F4EF 0 48%,#14161A 48% 74%,#F4D35E 74%);border:2px solid #14161A}
+
+/* Blocks */
+html[data-theme=bold] :is(.v8-card,.v8-tile,.settings-list,.settings-profile,.v8-google,.card,.summary,.v8-theme-choice,.workflow-card){border:var(--bold-line)!important;box-shadow:var(--bold-shadow)!important;border-radius:14px}
+html[data-theme=bold] .settings-list{overflow:hidden}
+html[data-theme=bold] .setting-item+.setting-item{border-top:1px solid var(--border)}
+html[data-theme=bold] .v8-notice{border:var(--bold-line);box-shadow:var(--bold-shadow);background:#F4D35E;color:#3D3410}
+
+/* Headings and big numbers: heavy sans instead of the serif */
+html[data-theme=bold] :is(.v8-big,.v8-spend-head h2,.v8-donut-centre strong,.v8-recent-head h2,.v8-card h2,h1,h2){font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;font-weight:800!important;letter-spacing:-.3px}
+html[data-theme=bold] .v8-big{font-weight:800!important}
+
+/* Buttons: black with a yellow shadow; selected chips and tabs: yellow with an ink outline */
+html[data-theme=bold] :is(button.primary,.primary,.v8-save,.save-button){background:#14161A!important;color:#fff!important;border:2px solid #14161A!important;box-shadow:2px 2px 0 #E0B53A!important;border-radius:12px}
+html[data-theme=bold] :is(button.primary,.primary):disabled{background:#C9C4B8!important;border-color:#C9C4B8!important;box-shadow:none!important;color:#fff!important}
+html[data-theme=bold] :is([aria-pressed=true],.selected,.active,[aria-selected=true]):not(nav *):not(.v8-theme-choice){background:#F4D35E!important;color:#14161A!important;border-color:#14161A!important}
+html[data-theme=bold] .v8-seg{border:var(--bold-line);background:#ECEAE4}
+html[data-theme=bold] .v8-theme-choice[aria-pressed=true]{background:#F4D35E!important;color:#14161A!important}
+
+/* Inputs */
+html[data-theme=bold] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){border:2px solid #14161A;border-radius:12px;background:#fff}
+
+/* Bottom menu: ink line on top, the current page in a yellow pill, Add in black with a yellow shadow */
+html[data-theme=bold] nav[data-modern]{border-top:2px solid #14161A;background:#FFFFFF}
+html[data-theme=bold] nav[data-modern] button[aria-current=page] .modern-nav-icon{background:#F4D35E;border:2px solid #14161A;border-radius:10px;color:#14161A}
+html[data-theme=bold] nav[data-modern] button[aria-current=page]{color:#14161A;font-weight:800}
+html[data-theme=bold] nav[data-modern] button:nth-child(3) .modern-nav-icon{background:#14161A;color:#fff;box-shadow:2px 2px 0 #E0B53A;border:2px solid #14161A}
+
+/* Icons in coloured squares get an ink outline */
+html[data-theme=bold] :is(.setting-icon,.v8-cat-icon,.category-icon){border:1.5px solid #14161A}
+
+/* Dialogs and sheets */
+html[data-theme=bold] dialog{border:var(--bold-line);box-shadow:var(--bold-shadow)}
+
+/* Add screen */
+html[data-theme=bold] .type-switch{border:var(--bold-line);background:#ECEAE4}
+html[data-theme=bold] .v7-category-grid button,html[data-theme=bold] .v7-chips button,html[data-theme=bold] [class*=again] button{border:2px solid #14161A!important;border-radius:12px}
+html[data-theme=bold] .modern-entry-tile{border:var(--bold-line)!important;box-shadow:var(--bold-shadow)!important;border-radius:14px}
+html[data-theme=bold] .v8-keypad{border-top:2px solid #14161A}
+html[data-theme=bold] .entry-panel input,html[data-theme=bold] .modern-entry-tile input{border:0!important;background:transparent!important}
+html[data-theme=bold] .v9-pad-done{background:#F4D35E!important;color:#14161A!important;border:2px solid #14161A!important;box-shadow:none!important}
+html[data-theme=bold] body.v8 #categories.v7-category-grid button{border:2px solid #14161A!important;border-radius:12px!important;background:#fff!important}
+html[data-theme=bold] body.v8 #categories.v7-category-grid button.selected{background:#F4D35E!important;box-shadow:2px 2px 0 #14161A}
+html[data-theme=bold] .entry-panel .amount{font-family:system-ui,-apple-system,Roboto,sans-serif!important;font-weight:800!important}
