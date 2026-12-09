@@ -5,9 +5,6 @@ on:
   schedule:
     - cron: '47 13 * * 1-5'   # 7:17 pm India time, after NSE publishes the day's file
   workflow_dispatch:
-  push:
-    branches: [claude/daily-prices]
-    paths: ['.github/workflows/daily-prices.yml', '.github/scripts/daily_prices.py']
 permissions:
   contents: write
 concurrency: daily-prices
