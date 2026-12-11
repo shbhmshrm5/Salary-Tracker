@@ -21,3 +21,6 @@ body.v8 #form #amount::placeholder,#entry .entry-panel .amount::placeholder{font
 .modern-ring-center strong.v8-amt-xl{font-size:12.5px}
 /* account caret sits next to the account name */
 body.v8 .v8-entry-meta .v9-account-name{flex:0 1 auto}
+/* Same 8px push-down on other switches: Category / Paid from, Spent / Income / Invested, See all */
+.v8-seg>button,.v8-activity-tabs>button,.v8-recent-head>button{margin:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+.v8-seg,.v8-activity-tabs,.v8-recent-head{align-items:center}
