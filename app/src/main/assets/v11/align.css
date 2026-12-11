@@ -1,0 +1,23 @@
+/* Alignment fixes for every look */
+.v8-donut-centre{padding:0 14px}
+.v8-donut-centre strong{white-space:nowrap;overflow-wrap:normal}
+.v8-donut-centre strong.v8-amt-l{font-size:14px}
+.v8-donut-centre strong.v8-amt-xl{font-size:12px}
+/* Add screen tabs: Transfer sat lower than the rest */
+#typeSwitch button,#typeSwitch .link-button{margin:0!important;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+/* Pay from / Paid by / Date: same height so they line up */
+body.v8 .v8-entry-meta .v9-account-pick{min-height:44px}
+/* Leave page buttons */
+#calendar .quick-actions{display:flex;gap:10px;margin:6px 0 16px}
+#calendar .quick-actions button{flex:1;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--ink);font-size:13px;font-weight:600;padding:8px 10px}
+/* Google card: text gets full width, button underneath */
+.v8-google{flex-wrap:wrap}
+.v8-google-text{flex:1 1 180px}
+.v8-google .primary{flex:1 1 100%}
+/* Amount: rupee sign centred with the digits */
+body.v8 #form #amount::placeholder,#entry .entry-panel .amount::placeholder{font-size:inherit}
+.modern-ring-center strong{white-space:nowrap;overflow-wrap:normal}
+.modern-ring-center strong.v8-amt-l{font-size:14.5px}
+.modern-ring-center strong.v8-amt-xl{font-size:12.5px}
+/* account caret sits next to the account name */
+body.v8 .v8-entry-meta .v9-account-name{flex:0 1 auto}

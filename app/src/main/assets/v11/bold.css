@@ -45,3 +45,5 @@ html[data-theme=bold] .v9-pad-done{background:#F4D35E!important;color:#14161A!im
 html[data-theme=bold] body.v8 #categories.v7-category-grid button{border:2px solid #14161A!important;border-radius:12px!important;background:#fff!important}
 html[data-theme=bold] body.v8 #categories.v7-category-grid button.selected{background:#F4D35E!important;box-shadow:2px 2px 0 #14161A}
 html[data-theme=bold] .entry-panel .amount{font-family:system-ui,-apple-system,Roboto,sans-serif!important;font-weight:800!important}
+html[data-theme=bold] .summary strong{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;font-weight:800!important;letter-spacing:-.3px}
+html[data-theme=bold] #calendar .quick-actions button{border:var(--bold-line);box-shadow:var(--bold-shadow);border-radius:12px;font-weight:700}
