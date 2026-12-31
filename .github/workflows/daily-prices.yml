@@ -1,9 +1,11 @@
 name: Daily stock prices
-# Saves the day's NSE closing prices (BSE as backup) to the "prices" branch as prices.json.
-# The Networth app reads that file once a day. Public market data only.
+# Saves the day's NSE closing prices (BSE as backup) as prices.json and AMFI mutual fund NAVs
+# as navs.json, on the "prices" branch. The Networth app reads them. Public market data only.
 on:
   schedule:
     - cron: '47 13 * * 1-5'   # 7:17 pm India time, after NSE publishes the day's file
+    - cron: '47 18 * * 1-5'   # 12:17 am, after most fund houses publish the day's NAV
+    - cron: '17 2 * * 2-6'    # 7:47 am next morning, for late NAVs
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,14 +13,25 @@ concurrency: daily-prices
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Download closing prices
+        id: stocks
+        continue-on-error: true
         run: python3 .github/scripts/daily_prices.py
-      - name: Save to the prices branch
+      - name: Download fund NAVs
+        id: navs
+        continue-on-error: true
         run: |
-          mv prices.json "$RUNNER_TEMP/prices.json"
+          if git fetch --depth 1 origin prices 2>/dev/null; then git show FETCH_HEAD:navs.json > old-navs.json 2>/dev/null || rm -f old-navs.json; fi
+          python3 .github/scripts/daily_navs.py old-navs.json
+      - name: Save to the prices branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for f in prices.json navs.json; do [ -f "$f" ] && mv "$f" "$RUNNER_TEMP/out/"; done
+          rm -f old-navs.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch --depth 1 origin prices 2>/dev/null; then
@@ -26,9 +39,14 @@ jobs:
           else
             git checkout -q --orphan prices && git rm -rq --cached . && git clean -fdq
           fi
-          cp "$RUNNER_TEMP/prices.json" prices.json
-          printf 'Daily NSE closing prices for the Networth app. Updated by the "Daily stock prices" workflow.\n' > README.md
-          git add prices.json README.md
+          cp "$RUNNER_TEMP"/out/*.json . 2>/dev/null || true
+          printf 'Daily NSE closing prices and AMFI fund NAVs for the Networth app. Updated by the "Daily stock prices" workflow.\n' > README.md
+          git add -A -- '*.json' README.md
           git diff --cached --quiet && { echo "No change"; exit 0; }
-          git commit -qm "Prices for $(python3 -c 'import json;print(json.load(open("prices.json"))["date"])')"
+          git commit -qm "Prices and NAVs, $(date -u +%F)"
           git push -q origin prices
+      - name: Report a failed download
+        if: steps.stocks.outcome == 'failure' || steps.navs.outcome == 'failure'
+        run: |
+          echo "stocks: ${{ steps.stocks.outcome }}, NAVs: ${{ steps.navs.outcome }}"
+          exit 1
